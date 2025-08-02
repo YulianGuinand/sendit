@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.list-file {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-right: 0.5rem;
+}
+
+.file {
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: row;
+  gap: 0.3rem;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 11;
+  width: 210px;
+  max-height: 49px;
+}
+
+@media (max-width: 768px) {
+  .file {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .list-file {
+    width: fit-content;
+  }
+}
+
+.clickable-folder {
+  cursor: pointer;
+}
+
+.file:hover {
+  background: #ededed;
+}
+
+.file:hover .file-remove {
+  opacity: 1;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.file-info-container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.file-size {
+  font-size: 12px;
+  color: #9c9fa4;
+}
+
+.file-remove {
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-radius: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  display: block;
+}
+
+.file-remove svg {
+  width: 100%;
+  height: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.back-button {
+  width: 24px;
+  height: 24px;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.back-button svg {
+  transform: translateX(-0.5px) translateY(0.3px);
+}
+
+/* TOAST */
+
+.toast-container {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 99;
+}
+
+.toast {
+  box-sizing: border-box;
+  padding: 0.75rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  position: relative;
+  padding-right: 2.5rem;
+  user-select: none;
+  transition: transform 300ms ease-in-out;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toast.can-close {
+  cursor: pointer;
+}
+
+.toast.can-close:hover {
+  color: #991b1b;
+}
+
+.toast.can-close::after {
+  content: "\00D7";
+  position: absolute;
+  right: 8px;
+  top: -5px;
+  font-size: 22px;
+}
+
+.toast.danger,
+.toast.error {
+  color: #dc2626;
+}
+
+.toast.success {
+  color: #0bc40b;
+}
+
+.toast-container[data-position$="-right"] {
+  right: 1rem;
+  transform: translateX(110%);
+}
+
+.toast-container[data-position$="-left"] {
+  left: 1rem;
+}
+
+.toast-container[data-position^="top-"] {
+  top: 1rem;
+}
+
+.toast-container[data-position^="bottom-"] {
+  bottom: 1rem;
+}
+
+.toast-container[data-position^="center-"] {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.toast-container[data-position$="-center"] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast-container .toast.show {
+  transform: translateX(-110%);
+}
+
+/* Settings */
+
+.activePasswordBtn {
+  position: relative;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: translateY(2px);
+}
+
+.activePasswordBtn::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border: 1.2px solid black;
+  cursor: pointer;
+}
+
+.activePasswordBtn:checked::after {
+  background-color: #1d4ed8;
+  border: 0px;
+}
+
+.activePasswordBtn:checked ~ .inputPassword {
+  display: block;
+}
+
+.hideScrollBar {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hideScrollBar::-webkit-scrollbar {
+  display: none;
+}
